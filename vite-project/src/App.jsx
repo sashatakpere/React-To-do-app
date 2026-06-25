@@ -47,7 +47,7 @@ const App = () => {
   return (
     <>
       <div className='container'>
-        <h1 className='text-center my-5 text-white'>Daily Goals</h1>
+        <h1 className='text-center my-5 text-white'>Daily Goals Manager</h1>
         <Form 
           id={id}
           setId={setId}
