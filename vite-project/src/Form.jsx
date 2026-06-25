@@ -6,14 +6,17 @@ const Form = ({ id, setId, todo, setTodo }) => {
 
   // Prefill form values whenever an Edit button sets a valid active ID
   useEffect(() => {
-    if (id && id !== " ") {
-      const taskToEdit = todo.filter((task) => task.id === id);
-      if (taskToEdit.length > 0) {
-        setTitle(taskToEdit[0].title);
-        setDescription(taskToEdit[0].description);
+    // Ensure id exists and isn't a blank tracking space
+    if (id && String(id).trim() !== "") {
+      const taskToEdit = todo.find((task) => String(task.id) === String(id));
+      
+      // Safety Guard: Only try to set state if the task object was successfully found
+      if (taskToEdit) {
+        setTitle(taskToEdit.title || "");
+        setDescription(taskToEdit.description || "");
       }
     }
-  }, [id, todo])
+  }, [id, todo]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -25,10 +28,10 @@ const Form = ({ id, setId, todo, setTodo }) => {
     }
 
     // Check if we are editing an item (making sure id isn't just a blank string/space)
-    if (id && id.trim() !== "") {
-      // UPDATE MATCHING ITEM LOGIC
+    if (id && String(id).trim() !== "") {
+      // FIX: Convert both IDs to strings here too, so Numbers and Strings match flawlessly
       const updatedTodos = todo.map((task) => 
-        task.id === id ? { ...task, title: title, description: description } : task
+        String(task.id) === String(id) ? { ...task, title: title, description: description } : task
       );
       setTodo(updatedTodos);
       setId(""); // Clear out edit tracking ID to return safely back to "Add Mode"
@@ -64,8 +67,8 @@ const Form = ({ id, setId, todo, setTodo }) => {
         onChange={(e) => setDescription(e.target.value)}
       />
       {/* Button color dynamically updates: green for adding, yellow/warning for updating */}
-      <button type="submit" className={`btn ${(id && id.trim() !== "") ? 'btn-warning' : 'btn-success'}`}>
-        {(id && id.trim() !== "") ? 'Update Task' : 'Add Task'}
+      <button type="submit" className={`btn ${(id && String(id).trim() !== "") ? 'btn-warning' : 'btn-success'}`}>
+        {(id && String(id).trim() !== "") ? 'Update Task' : 'Add Task'}
       </button>
     </form>
   )
