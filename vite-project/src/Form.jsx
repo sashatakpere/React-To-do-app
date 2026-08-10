@@ -18,6 +18,12 @@ const Form = ({ id, setId, todo, setTodo }) => {
     }
   }, [id, todo]);
 
+  const handleCancel = () => {
+    setId(""); // Return to "Add Mode"
+    setTitle("");
+    setDescription("");
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -51,7 +57,7 @@ const Form = ({ id, setId, todo, setTodo }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="container text-center my-5 d-flex justify-content-center align-items-center gap-3">
+    <form onSubmit={handleSubmit} className="container d-flex flex-wrap justify-content-center align-items-center gap-3 mb-5">
       <input 
         type="text" 
         className="form-control w-25" 
@@ -70,6 +76,12 @@ const Form = ({ id, setId, todo, setTodo }) => {
       <button type="submit" className={`btn ${(id && String(id).trim() !== "") ? 'btn-warning' : 'btn-success'}`}>
         {(id && String(id).trim() !== "") ? 'Update Task' : 'Add Task'}
       </button>
+      {/* Only shown while editing, so "Add Mode" isn't cluttered with an irrelevant button */}
+      {(id && String(id).trim() !== "") && (
+        <button type="button" className="btn btn-outline-secondary" onClick={handleCancel}>
+          Cancel
+        </button>
+      )}
     </form>
   )
 }

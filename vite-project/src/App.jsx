@@ -17,17 +17,20 @@ const App = () => {
       {
         id: 1,
         title: 'Go to gym',
-        description: 'Go to gym at 6:00 am'
+        description: 'Go to gym at 6:00 am',
+        completed: false
       },
       {
         id: 2,
         title: "Go to market",
-        description: "Go to market at 8:00 am"
+        description: "Go to market at 8:00 am",
+        completed: false
       },
       {
         id: 3,
         title: 'Go to doctor',
-        description: 'Go to doctor at 10:00 am'
+        description: 'Go to doctor at 10:00 am',
+        completed: false
       }
     ];
   });
@@ -40,21 +43,37 @@ const App = () => {
     localStorage.setItem("todos", JSON.stringify(todo));
   }, [todo]);
 
-  const deletetodo = (id) => {
-    setTodo(todo.filter((task) => task.id !== id))
+  const deletetodo = (deleteId) => {
+    setTodo(todo.filter((task) => task.id !== deleteId))
+
+    // If the task being deleted is the one currently open in the edit form,
+    // reset the form back to "Add Mode" so it doesn't show stale data
+    if (String(deleteId) === String(id)) {
+      setId("")
+    }
+  }
+
+  const toggleComplete = (toggleId) => {
+    setTodo(todo.map((task) =>
+      task.id === toggleId ? { ...task, completed: !task.completed } : task
+    ))
   }
 
   return (
     <>
-      <div className='container'>
-        <h1 className='text-center my-5 text-white'>Daily Goals Manager</h1>
+      <div className='container py-5'>
+        <header className='text-center mb-5'>
+          <p className='font-mono tracking-wide text-uppercase text-primary small mb-1'>Today's Log</p>
+          <h1 className='font-display fw-semibold'>Daily Goals Manager</h1>
+          <p className='font-mono text-secondary-emphasis small mt-2'>{todo.filter((task) => task.completed).length} of {todo.length} done</p>
+        </header>
         <Form 
           id={id}
           setId={setId}
           todo={todo} 
           setTodo={setTodo} 
         />
-        <Todo todo={todo} deletetodo={deletetodo} setId={setId} />
+        <Todo todo={todo} deletetodo={deletetodo} setId={setId} toggleComplete={toggleComplete} />
       </div>
     </>
   )

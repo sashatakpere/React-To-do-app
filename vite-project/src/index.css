@@ -1,3 +1,64 @@
-input{
-    width:30%;
+/* ---------- Bootstrap theme overrides ---------- */
+/* Retune Bootstrap's own dark-theme variables instead of writing parallel CSS,
+   so every Bootstrap component (buttons, forms, list-group) inherits it automatically. */
+[data-bs-theme="dark"] {
+  --bs-body-bg: #14171f;
+  --bs-tertiary-bg: #1b1f28;
+  --bs-body-color: #f1f3f7;
+  --bs-secondary-color: #8890a3;
+  --bs-border-color: #2a303c;
+  --bs-body-font-family: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --bs-primary: #3fa796;
+  --bs-primary-rgb: 63, 167, 150;
+}
+
+/* ---------- Type roles (Bootstrap has no typeface opinions of its own) ---------- */
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-mono {
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+}
+
+.tracking-wide {
+  letter-spacing: 0.14em;
+}
+
+/* ---------- Log rail: the one signature element, layered on top of list-group ---------- */
+.log-rail {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.log-rail::before {
+  content: '';
+  position: absolute;
+  left: 0.4rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 1px;
+  background: var(--bs-border-color);
+}
+
+.log-rail .list-group-item {
+  position: relative;
+  background-color: transparent;
+}
+
+.log-rail .list-group-item::before {
+  content: '';
+  position: absolute;
+  left: -1.5rem;
+  top: 1.5rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--bs-primary);
+  box-shadow: 0 0 0 3px var(--bs-body-bg);
+}
+
+.log-rail .list-group-item.log-item-done::before {
+  background: var(--bs-border-color);
 }
