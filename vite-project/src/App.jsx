@@ -18,19 +18,22 @@ const App = () => {
         id: 1,
         title: 'Go to gym',
         description: 'Go to gym at 6:00 am',
-        completed: false
+        completed: false,
+        dueDate: ""
       },
       {
         id: 2,
         title: "Go to market",
         description: "Go to market at 8:00 am",
-        completed: false
+        completed: false,
+        dueDate: ""
       },
       {
         id: 3,
         title: 'Go to doctor',
         description: 'Go to doctor at 10:00 am',
-        completed: false
+        completed: false,
+        dueDate: ""
       }
     ];
   });
@@ -59,6 +62,17 @@ const App = () => {
     ))
   }
 
+  // Display-only ordering: tasks with a due date come first (soonest due date first),
+  // tasks without one are pushed to the end. The underlying `todo` state (and what's
+  // saved to localStorage) keeps its original insertion order — only this derived
+  // copy, passed to <Todo>, is sorted.
+  const sortedTodo = [...todo].sort((a, b) => {
+    if (a.dueDate && b.dueDate) return a.dueDate.localeCompare(b.dueDate);
+    if (a.dueDate && !b.dueDate) return -1;
+    if (!a.dueDate && b.dueDate) return 1;
+    return 0;
+  });
+
   return (
     <>
       <div className='container py-5'>
@@ -73,7 +87,7 @@ const App = () => {
           todo={todo} 
           setTodo={setTodo} 
         />
-        <Todo todo={todo} deletetodo={deletetodo} setId={setId} toggleComplete={toggleComplete} />
+        <Todo todo={sortedTodo} deletetodo={deletetodo} setId={setId} toggleComplete={toggleComplete} />
       </div>
     </>
   )

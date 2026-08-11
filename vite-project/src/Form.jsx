@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react'
 const Form = ({ id, setId, todo, setTodo }) => {
   const [title, setTitle] = useState("")
   const [description, setDescription] = useState("")
+  const [dueDate, setDueDate] = useState("")
 
   // Prefill form values whenever an Edit button sets a valid active ID
   useEffect(() => {
@@ -14,6 +15,7 @@ const Form = ({ id, setId, todo, setTodo }) => {
       if (taskToEdit) {
         setTitle(taskToEdit.title || "");
         setDescription(taskToEdit.description || "");
+        setDueDate(taskToEdit.dueDate || "");
       }
     }
   }, [id, todo]);
@@ -22,6 +24,7 @@ const Form = ({ id, setId, todo, setTodo }) => {
     setId(""); // Return to "Add Mode"
     setTitle("");
     setDescription("");
+    setDueDate("");
   };
 
   const handleSubmit = (e) => {
@@ -37,7 +40,7 @@ const Form = ({ id, setId, todo, setTodo }) => {
     if (id && String(id).trim() !== "") {
       // FIX: Convert both IDs to strings here too, so Numbers and Strings match flawlessly
       const updatedTodos = todo.map((task) => 
-        String(task.id) === String(id) ? { ...task, title: title, description: description } : task
+        String(task.id) === String(id) ? { ...task, title: title, description: description, dueDate: dueDate } : task
       );
       setTodo(updatedTodos);
       setId(""); // Clear out edit tracking ID to return safely back to "Add Mode"
@@ -46,7 +49,9 @@ const Form = ({ id, setId, todo, setTodo }) => {
       const newTodo = {
         id: Date.now(), // Generate a unique ID using timestamp format
         title: title,
-        description: description
+        description: description,
+        dueDate: dueDate,
+        completed: false
       };
       setTodo([...todo, newTodo]);
     }
@@ -54,6 +59,7 @@ const Form = ({ id, setId, todo, setTodo }) => {
     // Reset layout fields to empty placeholders after successful operation submission
     setTitle("");
     setDescription("");
+    setDueDate("");
   };
 
   return (
@@ -71,6 +77,13 @@ const Form = ({ id, setId, todo, setTodo }) => {
         placeholder="Enter description"
         value={description}
         onChange={(e) => setDescription(e.target.value)}
+      />
+      <input
+        type="date"
+        className="form-control w-auto"
+        aria-label="Due date"
+        value={dueDate}
+        onChange={(e) => setDueDate(e.target.value)}
       />
       {/* Button color dynamically updates: green for adding, yellow/warning for updating */}
       <button type="submit" className={`btn ${(id && String(id).trim() !== "") ? 'btn-warning' : 'btn-success'}`}>
